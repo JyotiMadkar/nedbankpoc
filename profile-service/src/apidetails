@@ -1,0 +1,131 @@
+1. Display all profiles:  GET
+Header: Content-Type:application/json
+http://localhost:8080/profile-service/v1/getAPIProfileDetails
+
+2.Add a profile: POST
+http://localhost:8080/profile-service/v1/addAPIProfileDetails
+Header: Content-Type:application/json
+Body: raw:
+    {
+         "apiProfileId": 1005,
+        "companyName" : "NedbankT",
+        "cisNumber": 123459,
+        "dcarNumber": 100003,
+        "registrationNumber": 7975,
+        "profileStatus": "Open",
+        "prefix": "AH",
+        "profileState": "Open",
+        "clientType": "Internal",
+        "connectDirectFileType": "Yes",
+        "marketSector": "NBB",
+        "connectDirectAdd": "Yes"
+    }
+
+3.Find profile by id GET
+Params: id: 5
+Header: Content-Type:application/json
+http://localhost:8080/profile-service/v1/getAPIProfileDetailsById/202
+
+4. Update profile details  PUT
+http://localhost:8080/profile-service/v1/updateAPIProfileDetails/202
+{
+     "apiProfileId": 1009,
+    "companyName" : "NedbankT",
+    "cisNumber": 123459,
+    "dcarNumber": 100004,
+    "registrationNumber": 7975,
+    "profileStatus": "Open",
+    "prefix": "AH",
+    "profileState": "Closed",
+    "clientType": "Internal",
+    "connectDirectFileType": "No",
+    "marketSector": "NB",
+    "connectDirectAdd": "No"
+}
+
+5. Delete profile details DELETE
+http://localhost:8080/profile-service/v1/deleteAPIProfileDetailsById/152
+
+6. Get API profile details by apiProfileId GET
+http://localhost:8080/profile-service/v1/getAPIProfileDetailsByProfileId/1009
+
+7. Get API profile details by company name GET
+Params Key:companyName  value: NedbankT
+http://localhost:8080/profile-service/v1/getAPIProfileDetailsByCompanyName?companyName=NedbankT
+
+
+8. Get api profile details pending for Auth.
+Params : profileStatus - Open
+http://localhost:8080/profile-service/v1/getAPIProfileForAuth?profileStatus=Open
+************************************************************************************************************************
+Account API
+
+1. Add account details POST
+http://localhost:8080/account-service/v1/addAPIAccountDetails
+
+{
+        "apiProfileId": 1005,
+        "accountName" : "Trupti",
+        "accountNumber" : 2025003,
+        "accountStatus" : "Open",
+        "productType" : "Current",
+        "useFor" : "UFT"
+}
+
+2. Find all accounts GET
+http://localhost:8080/account-service/v1/getAPIAccountDetails
+
+3. Find accountByID
+http://localhost:8080/account-service/v1/getAPIAccountDetailsById/3
+
+4. Update account details  PUT
+http://localhost:8080/account-service/v1/updateAPIAccountDetails/103
+{
+        "apiProfileId": 1003,
+        "accountName" : "Pooja",
+        "accountNumber" : 2025003,
+        "accountStatus" : "Closed",
+        "productType" : "Internal",
+        "useFor" : "UFT"
+}
+
+5. Delete account details DELETE
+http://localhost:8080/account-service/v1/deleteAPIAccountDetailsById/104
+
+6. Find accountByAPIProfileID
+http://localhost:8080/account-service/v1/getAPIAccountDetailsByProfileId/1001
+
+************************************************************************************************************************
+
+Charges API
+1. add charges: POST
+http://localhost:8080/charges-service/v1/addAPIChargeDetails
+{
+       "apiProfileId" : 12,
+        "chargeAccount" : 12345,
+        "billingCycle" : 26,
+        "email1" : "abc@gmail.com",
+        "email2" : "pqr@gmail.com",
+        "email3" : "xyz@gmail.com"
+}
+
+2. Find all charges: GET
+http://localhost:8080/charges-service/v1/getAPIChargeDetails
+
+3. Find charges by id GET
+http://localhost:8080/charges-service/v1/getAPIChargeDetailsById/202
+
+4. Update charge details PUT
+http://localhost:8080/charges-service/v1/updateAPIChargeDetails/203
+{
+       "apiProfileId" : 12,
+        "chargeAccount" : 10001,
+        "billingCycle" : 25,
+        "email1" : "abcd@gmail.com",
+        "email2" : "pqrs@gmail.com",
+        "email3" : "xyaz@gmail.com"
+}
+
+5. Delete charge details DELETE
+http://localhost:8080/charges-service/v1/deleteAPIChargeDetailsById/202
+

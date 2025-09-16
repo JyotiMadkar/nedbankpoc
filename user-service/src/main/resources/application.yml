@@ -1,0 +1,65 @@
+server:
+  port: 8085
+spring:
+  application:
+    name: user-service
+  boot:
+    admin:
+      client:
+        url: http://localhost:8085
+  jpa:
+    database: POSTGRESQL
+    show-sql: true
+    hibernate.:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  profiles:
+      active: dev
+  datasource:
+    url: jdbc:postgresql://localhost:5432/nedbankdb
+    username: postgres
+    password: password
+    driver-class-name: org.postgresql.Driver
+    platform: postgres
+    hikari:
+      maximum-pool-size: 10
+logging:
+  level:
+    web: DEBUG
+    org:
+      elasticsearch:
+        client: DEBUG
+  file: C:/Users/jyoti.madkar/IdeaWorkspace/NedbankPoc/application.log
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always
+      enabled: true
+    info:
+      show-details: always
+      enabled: true
+    env:
+      show-details: always
+      enabled: true
+    metrics:
+      show-details: always
+      enabled: true
+    loggers:
+      show-details: always
+      enabled: true
+
+info:
+  name: My Nedbank Application
+  description: This is a demo application for the nedbank info endpoint
+  version: 1.0.0
+
+
+
+
+
